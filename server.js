@@ -76,4 +76,19 @@ app.post('/api/track-price', async (req, res) => {
 });
 
 const PORT = process.env.PORT || 3000;
+// 1. Help message for the browser
+app.get('/api/track-price', (req, res) => {
+    res.send("🚀 The Price Tracker API is live! Use POST to track items or visit /api/all-products to see the database.");
+});
+
+// 2. The "View All" Route
+app.get('/api/all-products', async (req, res) => {
+    try {
+        // This tells MongoDB: "Find every single document in the collection"
+        const products = await mongoose.model('PriceEntry').find();
+        res.json(products);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
 app.listen(PORT, () => console.log(`🚀 Intelligence Engine Live on Port ${PORT}`));
